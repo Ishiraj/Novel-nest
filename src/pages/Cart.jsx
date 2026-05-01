@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Cart.css";
 
 export default function Cart() {
+
+  const navigate = useNavigate();
   const [cartItems, setCartItems] = useState([]);
   const [paymentDone, setPaymentDone] = useState(false);
 
@@ -24,7 +27,7 @@ export default function Cart() {
 
   const total = cartItems.reduce((sum, item) => sum + item.price, 0);
 
-  // ✅ Razorpay checkout handler
+  // Razorpay checkout handler
   const handleCheckout = async () => {
     try {
       // Step 1 — create order on backend
@@ -80,6 +83,8 @@ export default function Cart() {
   return (
     <div className="cart-page">
 
+      <button className="back-btn" onClick={() => navigate(-1)}>back</button>
+
       <div className="cart-header">
         <p className="cart-label">Your</p>
         <h1 className="cart-title">Shopping Cart</h1>
@@ -88,7 +93,7 @@ export default function Cart() {
         </p>
       </div>
 
-      {/* ✅ Payment success message */}
+      {/* Payment success message */}
       {paymentDone && (
         <div style={{ textAlign: "center", padding: "2rem", color: "green" }}>
           <h2>🎉 Order Placed Successfully!</h2>
@@ -137,7 +142,7 @@ export default function Cart() {
                 <span>₹{total}</span>
               </div>
 
-              {/* ✅ Checkout button */}
+              {/* Checkout button */}
               <button
                 className="cart-checkout-btn"
                 onClick={handleCheckout}

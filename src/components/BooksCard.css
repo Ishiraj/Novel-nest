@@ -121,3 +121,9 @@
 .add-cart-btn:active {
   transform: scale(0.97);
 }
+.wishlist-btn-wrap {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+}

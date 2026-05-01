@@ -179,7 +179,8 @@ app.get("/api/admin/messages", (req, res) => {
       res.json(results);
     }
   });
-});
+}); 
+
 
 // DELETE USER
 app.delete("/api/admin/users/:id", (req, res) => {
@@ -193,6 +194,57 @@ app.delete("/api/admin/users/:id", (req, res) => {
     }
   });
 });
+
+// Wishlist 
+
+//get api for wishlist 
+
+
+app.post("/api/wishlist", (req, res) => {
+  const {userID, bookId, name, img, price, category} = req.body;
+  const sql = "INSERT INTO wishlist (userId, bookId, name, img, price, category) VALUES (?,?,?,?,?,?)";
+  db.query(sql, [userID, bookId, name, img, price, category], (err)=>{
+    if(err){
+      console.log("Error",err);
+      res.status(500).json({Error: "Failed add to wishlist"});
+    }else{
+      res.json({success: true, message: "Added to the wishlist"})
+    }
+  });
+});
+
+// get  wishlist 
+app.get("/api/wishlist/:userId", (req, res) => {
+  const { userId } = req.params;
+  db.query("SELECT * FROM wishlist WHERE userId = ?", [userId], (err, results) => {
+    if (err) res.status(500).json({ error: "Failed" });
+    else res.json(results);
+  });
+});
+
+// remove
+app.delete("/api/wishlist/:id", (req, res) => {
+  const { id } = req.params;
+  db.query("DELETE FROM wishlist WHERE id = ?", [id], (err) => {
+    if (err) res.status(500).json({ error: "Failed" });
+    else res.json({ success: true, message: "Removed ✅" });
+  });
+});
+
+// check wishlist 
+
+app.get("/api/wishlist/check/:userId/:bookId", (req, res) => {
+  const { userId, bookId } = req.params;
+  db.query(
+    "SELECT * FROM wishlist WHERE userId = ? AND bookId = ?",
+    [userId, bookId],
+    (err, results) => {
+      if (err) res.status(500).json({ error: "Failed" });
+      else res.json({ exists: results.length > 0, item: results[0] });
+    }
+  );
+});
+
 
 app.listen(5000, () => {
   console.log("Server is running on port 5000");

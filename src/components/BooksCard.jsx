@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import NoteContext from "../Context/noteContext";
 import axios from "axios";
+import WishlistButton from "./WishlistButton";
 
 export default function BooksCard({ category }) {
 
@@ -19,13 +20,12 @@ export default function BooksCard({ category }) {
     e.preventDefault();
     addToCart(book);
     try {
-      const response = await axios.post("http://localhost:5000/api/cart", {
+      await axios.post("http://localhost:5000/api/cart", {
         bookId: book.id,
         name: book.title,
         price: book.price,
         img: book.cover
       });
-      console.log("backend:", response.data.message);
     } catch (err) {
       console.log("Error:", err);
     }
@@ -39,10 +39,14 @@ export default function BooksCard({ category }) {
           className="book-card-1"
           onClick={() => navigate(`/book/${book.id}`)}
         >
-          {/* image wrapper for zoom effect */}
           <div className="book-img-wrap">
             <img src={book.cover} alt={book.title} />
             <span className="book-badge">{book.category}</span>
+
+            {/*  wishlist button on top image */}
+            <div className="wishlist-btn-wrap" onClick={(e) => e.stopPropagation()}>
+              <WishlistButton book={book} />
+            </div>
           </div>
 
           <h3>{book.title}</h3>
@@ -57,7 +61,6 @@ export default function BooksCard({ category }) {
               + Cart
             </button>
           </div>
-
         </div>
       ))}
     </div>

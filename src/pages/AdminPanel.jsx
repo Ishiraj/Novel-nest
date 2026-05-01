@@ -6,20 +6,25 @@ import "./AdminPanel.css";
 export default function AdminPanel() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("dashboard");
-
-  // all data states
   const [orders, setOrders] = useState([]);
   const [users, setUsers] = useState([]);
   const [messages, setMessages] = useState([]);
-  const [books, setBooks] = useState([]);
+  const [toast, setToast] = useState(null);
+  const [confirm, setConfirm] = useState(null);
 
-  // check if admin
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const showConfirm = (message, onConfirm) => {
+    setConfirm({ message, onConfirm });
+  };
+
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user"));
     if (!user) { navigate("/login"); return; }
     if (user.role !== "admin") { navigate("/"); return; }
-
-    // fetch all data
     fetchAll();
   }, []);
 
@@ -34,7 +39,7 @@ export default function AdminPanel() {
       setUsers(usersRes.data);
       setMessages(messagesRes.data);
     } catch (err) {
-      console.log("Error:", err);
+      showToast("Failed to load data!", "error");
     }
   };
 
@@ -43,20 +48,61 @@ export default function AdminPanel() {
     navigate("/login");
   };
 
-  const handleDeleteUser = async (id) => {
-    if (!window.confirm("Delete this user?")) return;
-    try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${id}`);
-      setUsers(users.filter((u) => u.id !== id));
-    } catch (err) {
-      console.log("Error:", err);
-    }
+  const handleDeleteUser = (id) => {
+    showConfirm("Are you sure you want to delete this user?", async () => {
+      try {
+        await axios.delete(`http://localhost:5000/api/admin/users/${id}`);
+        setUsers(users.filter((u) => u.id !== id));
+        showToast("User deleted successfully!", "success");
+      } catch (err) {
+        showToast("Failed to delete user!", "error");
+      }
+    });
   };
 
   const totalRevenue = orders.reduce((sum, o) => sum + o.amount, 0);
 
   return (
     <div className="admin-layout">
+
+      {/* ===== TOAST ===== */}
+      {toast && (
+        <div className={`admin-toast admin-toast-${toast.type}`}>
+          <span className="admin-toast-icon">
+            {toast.type === "success" ? "✓" : "✕"}
+          </span>
+          <span className="admin-toast-message">{toast.message}</span>
+          <button className="admin-toast-close" onClick={() => setToast(null)}>×</button>
+        </div>
+      )}
+
+      {/* ===== CONFIRM DIALOG ===== */}
+      {confirm && (
+        <div className="admin-confirm-overlay">
+          <div className="admin-confirm-box">
+            <p className="admin-confirm-icon">🗑</p>
+            <h3 className="admin-confirm-title">Are you sure?</h3>
+            <p className="admin-confirm-message">{confirm.message}</p>
+            <div className="admin-confirm-actions">
+              <button
+                className="admin-confirm-cancel"
+                onClick={() => setConfirm(null)}
+              >
+                Cancel
+              </button>
+              <button
+                className="admin-confirm-delete"
+                onClick={() => {
+                  confirm.onConfirm();
+                  setConfirm(null);
+                }}
+              >
+                Yes, Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ===== SIDEBAR ===== */}
       <div className="admin-sidebar">
@@ -92,12 +138,10 @@ export default function AdminPanel() {
       {/* ===== MAIN CONTENT ===== */}
       <div className="admin-main">
 
-        {/* ===== DASHBOARD ===== */}
+        {/* DASHBOARD */}
         {activeTab === "dashboard" && (
           <div className="admin-section">
             <h2 className="admin-section-title">Dashboard</h2>
-
-            {/* stats cards */}
             <div className="admin-stats">
               <div className="stat-card">
                 <p className="stat-icon">📦</p>
@@ -120,8 +164,6 @@ export default function AdminPanel() {
                 <p className="stat-label">Messages</p>
               </div>
             </div>
-
-            {/* recent orders */}
             <h3 className="admin-sub-title">Recent Orders</h3>
             <div className="admin-table-wrap">
               <table className="admin-table">
@@ -148,7 +190,7 @@ export default function AdminPanel() {
           </div>
         )}
 
-        {/* ===== ORDERS ===== */}
+        {/* ORDERS */}
         {activeTab === "orders" && (
           <div className="admin-section">
             <h2 className="admin-section-title">All Orders</h2>
@@ -179,7 +221,7 @@ export default function AdminPanel() {
           </div>
         )}
 
-        {/* ===== USERS ===== */}
+        {/* USERS */}
         {activeTab === "users" && (
           <div className="admin-section">
             <h2 className="admin-section-title">All Users</h2>
@@ -225,7 +267,7 @@ export default function AdminPanel() {
           </div>
         )}
 
-        {/* ===== BOOKS ===== */}
+        {/* BOOKS */}
         {activeTab === "books" && (
           <div className="admin-section">
             <h2 className="admin-section-title">Books</h2>
@@ -233,22 +275,10 @@ export default function AdminPanel() {
               📌 Books are managed in your <code>BooksData.js</code> file directly.
               To add/edit/delete books update that file.
             </p>
-            <div className="admin-books-grid">
-              {books.length === 0 ? (
-                <p style={{ color: "#9A8575" }}>Books are in BooksData.js file</p>
-              ) : (
-                books.map((book) => (
-                  <div key={book.id} className="admin-book-card">
-                    <img src={book.cover} alt={book.title} />
-                    <p>{book.title}</p>
-                  </div>
-                ))
-              )}
-            </div>
           </div>
         )}
 
-        {/* ===== MESSAGES ===== */}
+        {/* MESSAGES */}
         {activeTab === "messages" && (
           <div className="admin-section">
             <h2 className="admin-section-title">Messages</h2>

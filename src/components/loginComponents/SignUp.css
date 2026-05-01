@@ -1,90 +1,258 @@
-/* Full page background */
-.contact-container {
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400&display=swap');
+
+/* ===== PAGE ===== */
+.signup-container {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #F2EAE0;
-  font-family: Arial, sans-serif;
+  background: #FAF7F2;
+  padding: 2rem;
+  position: relative;
 }
 
-
-/* Form box */
-.contact-form {
-  background: #ffffff;
-  padding: 35px 30px;
-  border-radius: 14px;
-  width: 360px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 0.4s ease-in-out;
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  z-index: 9999;
+  animation: toastSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  min-width: 280px;
+  max-width: 380px;
+  box-shadow: 0 8px 30px rgba(74, 55, 40, 0.15);
 }
 
-/* Heading */
-.contact-form h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #333;
+/* success toast */
+.toast-success {
+  background: #FAF7F2;
+  border: 1px solid #C4A882;
+  color: #4A3728;
 }
 
-/* Inputs */
-.contact-form input {
-  width: 100%;
-  padding: 11px;
-  margin-top: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
-  outline: none;
-  transition: 0.3s;
+/* error toast */
+.toast-error {
+  background: #FDF0F0;
+  border: 1px solid #e8a0a0;
+  color: #c0392b;
 }
 
-/* Focus effect */
-.contact-form input:focus {
-  border-color: #c8b6a6;
-  box-shadow: 0 0 5px rgba(200, 182, 166, 0.5);
+/* toast icon */
+.toast-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
-/* Button */
-.contact-form button {
-  width: 100%;
-  margin-top: 18px;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background-color: #c8b6a6;
+.toast-success .toast-icon {
+  background: #C4A882;
   color: white;
-  font-size: 16px;
+}
+
+.toast-error .toast-icon {
+  background: #e8a0a0;
+  color: white;
+}
+
+.toast-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* close button */
+.toast-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.1rem;
   cursor: pointer;
-  transition: 0.3s;
+  opacity: 0.6;
+  padding: 0;
+  line-height: 1;
+  transition: opacity 0.2s;
 }
 
-/* Hover effect */
-.contact-form button:hover {
-  background-color: #b39b85;
+.toast-close:hover {
+  opacity: 1;
 }
 
-/* Error message */
-.error {
-  color: red;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-/* Optional link text */
-.contact-form p {
-  font-size: 13px;
-  color: #555;
-}
-
-
-/* Animation */
-@keyframes fadeIn {
+/* toast animation */
+@keyframes toastSlideIn {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateX(60px) scale(0.9);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ===== BOX ===== */
+.signup-box {
+  background: white;
+  border: 1px solid #EDE4D8;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(74, 55, 40, 0.08);
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BACK BUTTON ===== */
+.signup-back-btn {
+  background: transparent;
+  border: 1px solid #D4C4B0;
+  color: #7A6555;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+}
+
+.signup-back-btn:hover {
+  background: #4A3728;
+  color: white;
+  border-color: #4A3728;
+}
+
+/* ===== FORM HEADER ===== */
+.signup-form-header {
+  margin-bottom: 1.5rem;
+}
+
+.signup-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.signup-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4A3728;
+}
+
+/* ===== FIELDS ===== */
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 1rem;
+}
+
+.signup-field label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  color: #7A6555;
+  letter-spacing: 0.3px;
+}
+
+.signup-field input {
+  border: 1px solid #EDE4D8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-family: 'Lato', sans-serif;
+  color: #4A3728;
+  background: #FAF7F2;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.signup-field input:focus {
+  border-color: #C4A882;
+  box-shadow: 0 0 0 3px rgba(196,168,130,0.1);
+}
+
+/* ===== ERROR ===== */
+.signup-error {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  color: #c0392b;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.signup-btn {
+  width: 100%;
+  background: #4A3728;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.signup-btn:hover {
+  background: #2E2018;
+  transform: scale(1.02);
+}
+
+.signup-btn:disabled {
+  background: #C4A882;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== LOGIN LINK ===== */
+.signup-login-link {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #9A8575;
+}
+
+.signup-login-link span {
+  color: #C4843A;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.signup-login-link span:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .signup-box {
+    padding: 1.5rem;
+  }
+  .toast {
+    right: 12px;
+    left: 12px;
+    min-width: unset;
   }
 }

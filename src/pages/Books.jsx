@@ -28,6 +28,7 @@ export default function Books() {
   return (
     <div className="books-page">
 
+            <button className="back-btn11" onClick={() => navigate(-1)}>back</button>
       {/* ===== HEADER ===== */}
       <div className="books-header">
         <p className="books-label">Our Collection</p>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-
+import "./SignUp.css";
 
 export default function SignUp() {
   const navigate = useNavigate();
@@ -16,36 +16,35 @@ export default function SignUp() {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState(null); // ✅ toast state
 
-  // handle change
-  const handleChange = (e) => {
-    setData({
-      ...data,
-      [e.target.name]: e.target.value
-    });
+  // show toast function
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000); // hides after 3 seconds
   };
 
-  // validation
+  const handleChange = (e) => {
+    setData({ ...data, [e.target.name]: e.target.value });
+  };
+
   const validate = () => {
     let newErrors = {};
-
     if (!data.name.trim()) newErrors.name = "Name is required";
     if (!data.email.trim()) newErrors.email = "Email is required";
     if (!data.contact.trim()) newErrors.contact = "Contact is required";
     if (!data.address.trim()) newErrors.address = "Address is required";
     if (!data.password.trim()) newErrors.password = "Password is required";
-
     return newErrors;
   };
 
-  // submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     const validationErrors = validate();
-
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      showToast("Please fill all fields correctly!", "error"); // ✅ error toast
       return;
     }
 
@@ -53,98 +52,118 @@ export default function SignUp() {
       setLoading(true);
       setErrors({});
 
-      const res = await axios.post(
-        "http://localhost:5000/api/users",
-        data
-      );
+      const res = await axios.post("http://localhost:5000/api/users", data);
 
       if (res.data.success) {
-  alert("Signup successful! Please login.");
-  navigate("/login");  // ✅ goes to login after signup
-}
+        showToast("Account created! Redirecting to login...", "success"); // ✅ success toast
+        setTimeout(() => navigate("/login"), 2000); // redirect after 2s
+      }
     } catch (err) {
       console.log(err);
-      alert("Signup failed ");
+      showToast("Signup failed. Try again!", "error"); // ✅ error toast
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="contact-container">
+    <div className="signup-container">
 
-       <button
-  onClick={() => navigate("/")}
-  style={{
-    marginBottom: "15px",
-    padding: "8px 14px",
-    border: "none",
-    borderRadius: "8px",
-    backgroundColor: "#c8b6a6",
-    color: "#fff",
-    fontSize: "14px",
-    cursor: "pointer",
-    transition: "all 0.3s ease",
-    display: "inline-block"
-  }}
-  onMouseEnter={(e) => (e.target.style.backgroundColor = "#b39b85")}
-  onMouseLeave={(e) => (e.target.style.backgroundColor = "#c8b6a6")}
->
-  ← Back to Home
-</button>
+      {/* ✅ TOAST NOTIFICATION */}
+      {toast && (
+        <div className={`toast toast-${toast.type}`}>
+          <span className="toast-icon">
+            {toast.type === "success" ? "✓" : "✕"}
+          </span>
+          <span className="toast-message">{toast.message}</span>
+          <button className="toast-close" onClick={() => setToast(null)}>×</button>
+        </div>
+      )}
 
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <h2>Sign Up</h2>
+      <div className="signup-box">
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Username"
-          value={data.name}
-          onChange={handleChange}
-        />
-        {errors.name && <p className="error">{errors.name}</p>}
-
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={data.email}
-          onChange={handleChange}
-        />
-        {errors.email && <p className="error">{errors.email}</p>}
-
-        <input
-          type="text"
-          name="contact"
-          placeholder="Contact Number"
-          value={data.contact}
-          onChange={handleChange}
-        />
-        {errors.contact && <p className="error">{errors.contact}</p>}
-
-        <input
-          type="text"
-          name="address"
-          placeholder="Address"
-          value={data.address}
-          onChange={handleChange}
-        />
-        {errors.address && <p className="error">{errors.address}</p>}
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={data.password}
-          onChange={handleChange}
-        />
-        {errors.password && <p className="error">{errors.password}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Signing Up..." : "Sign Up"}
+        <button className="signup-back-btn" onClick={() => navigate("/")}>
+          ← Back to Home
         </button>
-      </form>
+
+        <form className="signup-form" onSubmit={handleSubmit}>
+
+          <div className="signup-form-header">
+            <p className="signup-label">Join Us</p>
+            <h2 className="signup-title">Create Account</h2>
+          </div>
+
+          <div className="signup-field">
+            <label>Username</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Your name"
+              value={data.name}
+              onChange={handleChange}
+            />
+            {errors.name && <p className="signup-error">{errors.name}</p>}
+          </div>
+
+          <div className="signup-field">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              value={data.email}
+              onChange={handleChange}
+            />
+            {errors.email && <p className="signup-error">{errors.email}</p>}
+          </div>
+
+          <div className="signup-field">
+            <label>Contact Number</label>
+            <input
+              type="text"
+              name="contact"
+              placeholder="Your phone number"
+              value={data.contact}
+              onChange={handleChange}
+            />
+            {errors.contact && <p className="signup-error">{errors.contact}</p>}
+          </div>
+
+          <div className="signup-field">
+            <label>Address</label>
+            <input
+              type="text"
+              name="address"
+              placeholder="Your address"
+              value={data.address}
+              onChange={handleChange}
+            />
+            {errors.address && <p className="signup-error">{errors.address}</p>}
+          </div>
+
+          <div className="signup-field">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Create password"
+              value={data.password}
+              onChange={handleChange}
+            />
+            {errors.password && <p className="signup-error">{errors.password}</p>}
+          </div>
+
+          <button type="submit" className="signup-btn" disabled={loading}>
+            {loading ? "Creating Account..." : "Sign Up →"}
+          </button>
+
+          <p className="signup-login-link">
+            Already have an account?{" "}
+            <span onClick={() => navigate("/login")}>Login</span>
+          </p>
+
+        </form>
+      </div>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import Login from "./loginComponents/Login";
 import AdminPanel from "../pages/AdminPanel";
 import ProtectedRoute from "../pages/ProtectedRoute";
 import AdminRoute from "../pages/AdminRoute";
+import Wishlist from "./Wishlist";
 
 
 export default function Routing(){
@@ -31,6 +32,7 @@ export default function Routing(){
                <Route path="/admin" element={<AdminPanel />} />
                <Route path="/ProtectedRoute" element={<ProtectedRoute />} />
                <Route path="/AdminRoute" element={<AdminRoute />} />
+               <Route path="/wishlist" element={<Wishlist />} />
         </Routes>
     );
 }

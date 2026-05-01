@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400&display=swap');
+
+.wishlist-page {
+  padding: 40px 60px;
+  background: #FAF7F2;
+  min-height: 100vh;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.wishlist-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #EDE4D8;
+}
+
+.wishlist-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.wishlist-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #4A3728;
+  margin-bottom: 6px;
+}
+
+.wishlist-count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #C4A882;
+}
+
+/* ===== EMPTY STATE ===== */
+.wishlist-empty {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.wishlist-empty-icon {
+  font-size: 3rem;
+  color: #C4A882;
+  margin-bottom: 1rem;
+}
+
+.wishlist-empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #4A3728;
+  margin-bottom: 8px;
+}
+
+.wishlist-empty p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  color: #9A8575;
+  margin-bottom: 1.5rem;
+}
+
+.wishlist-browse-btn {
+  background: #4A3728;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wishlist-browse-btn:hover {
+  background: #2E2018;
+  transform: scale(1.02);
+}
+
+/* ===== GRID ===== */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+/* ===== CARD ===== */
+.wishlist-card {
+  background: white;
+  border: 1px solid #EDE4D8;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(74, 55, 40, 0.1);
+}
+
+/* ===== IMAGE ===== */
+.wishlist-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.wishlist-img-wrap img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.wishlist-card:hover .wishlist-img-wrap img {
+  transform: scale(1.04);
+}
+
+.wishlist-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(196, 132, 58, 0.88);
+  color: white;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  text-transform: capitalize;
+  font-family: 'Lato', sans-serif;
+}
+
+/* ===== TEXT ===== */
+.wishlist-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.92rem;
+  color: #4A3728;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.wishlist-item-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #C4843A;
+  margin-bottom: 12px;
+}
+
+/* ===== ACTIONS ===== */
+.wishlist-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wishlist-remove-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #EDE4D8;
+  color: #9A8575;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wishlist-remove-btn:hover {
+  background: #fdf0f0;
+  border-color: #e8a0a0;
+  color: #c0392b;
+}
+
+.wishlist-cart-btn {
+  flex: 1;
+  background: #C4A882;
+  border: none;
+  color: white;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wishlist-cart-btn:hover {
+  background: #8B6340;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .wishlist-page { padding: 30px 20px; }
+  .wishlist-grid { grid-template-columns: repeat(2, 1fr); }
+}
