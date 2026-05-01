@@ -57,6 +57,7 @@ export default function WishlistButton({ book }) {
         );
 
         setWishlisted(true);
+        setWishlistId(res.data.id);
 
         window.dispatchEvent(new Event("wishlist-updated"));
         console.log(res.data.message);

@@ -201,14 +201,14 @@ app.delete("/api/admin/users/:id", (req, res) => {
 
 
 app.post("/api/wishlist", (req, res) => {
-  const {userID, bookId, name, img, price, category} = req.body;
+  const { userId, bookId, name, img, price, category } = req.body; // userID → userId
   const sql = "INSERT INTO wishlist (userId, bookId, name, img, price, category) VALUES (?,?,?,?,?,?)";
-  db.query(sql, [userID, bookId, name, img, price, category], (err)=>{
-    if(err){
-      console.log("Error",err);
-      res.status(500).json({Error: "Failed add to wishlist"});
-    }else{
-      res.json({success: true, message: "Added to the wishlist"})
+  db.query(sql, [userId, bookId, name, img, price, category], (err, result) => {
+    if (err) {
+      console.log("Error", err);
+      res.status(500).json({ Error: "Failed add to wishlist" });
+    } else {
+      res.json({ success: true, message: "Added to the wishlist", id: result.insertId });
     }
   });
 });
