@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400&display=swap');
+
+.login-page {
+  min-height: 100vh;
+  background: #FAF7F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-box {
+  background: white;
+  border: 1px solid #EDE4D8;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 30px rgba(74, 55, 40, 0.08);
+}
+
+.login-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.login-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4A3728;
+  margin-bottom: 1.5rem;
+}
+
+.login-error {
+  background: #fdf0f0;
+  border: 1px solid #e8a0a0;
+  color: #c0392b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: 'Lato', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.login-field label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #7A6555;
+  letter-spacing: 0.3px;
+}
+
+.login-field input {
+  border: 1px solid #EDE4D8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-family: 'Lato', sans-serif;
+  color: #4A3728;
+  background: #FAF7F2;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.login-field input:focus {
+  border-color: #C4A882;
+}
+
+.login-btn {
+  width: 100%;
+  background: #4A3728;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+  margin-top: 0.5rem;
+}
+
+.login-btn:hover {
+  background: #2E2018;
+  transform: scale(1.02);
+}
+
+.login-btn:disabled {
+  background: #C4A882;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-signup {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #9A8575;
+}
+
+.login-signup span {
+  color: #C4843A;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.login-signup span:hover {
+  text-decoration: underline;
+}

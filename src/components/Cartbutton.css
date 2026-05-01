@@ -1,0 +1,33 @@
+.cart-btn {
+  background: #C4A882;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.3px;
+  transition: background 0.2s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.cart-btn:hover {
+  background: #8B6340;
+  transform: scale(1.05);
+}
+
+.cart-btn:active {
+  transform: scale(0.97);
+}
+
+
+.cart-btn-added {
+  background: #5a8a5a;
+  transform: scale(1.05);
+}
+
+.cart-btn-added:hover {
+  background: #5a8a5a;
+}

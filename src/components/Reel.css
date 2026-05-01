@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400&display=swap');
+
+/* ===== CONTAINER ===== */
+.reels-container {
+  padding: 2.5rem 2rem;
+  background: #F5EEE6;
+  margin: 2rem 0;
+}
+
+/* ===== HEADER ===== */
+.reels-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #EDE4D8;
+}
+
+.reels-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  color: #C4A882;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.reels-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #4A3728;
+  font-weight: 600;
+}
+
+.reels-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  color: #9A8575;
+  letter-spacing: 0.5px;
+  padding-bottom: 4px;
+}
+
+/* ===== SCROLLABLE ROW ===== */
+.reels-wrapper {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #C4A882 #EDE4D8;
+}
+
+.reels-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.reels-wrapper::-webkit-scrollbar-track {
+  background: #EDE4D8;
+  border-radius: 4px;
+}
+
+.reels-wrapper::-webkit-scrollbar-thumb {
+  background: #C4A882;
+  border-radius: 4px;
+}
+
+/* ===== REEL CARD ===== */
+.reel-card {
+  position: relative;
+  min-width: 260px;        /* ✅ wider cards */
+  height: 420px;           /* ✅ taller cards */
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  border: 1px solid #EDE4D8;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #EDE4D8;
+}
+
+.reel-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px rgba(74, 55, 40, 0.2);
+}
+
+.reel-card-active {
+  border-color: #C4A882;
+  box-shadow: 0 0 0 2px #C4A882;
+}
+
+/* ===== NUMBER BADGE ===== */
+.reel-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.8);
+  background: rgba(74, 55, 40, 0.4);
+  padding: 3px 8px;
+  border-radius: 8px;
+  z-index: 3;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== PLAY ICON ===== */
+.reel-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  color: white;
+  z-index: 3;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  width: 60px;
+  height: 60px;
+  background: rgba(74, 55, 40, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.reel-play-hidden {
+  opacity: 0 !important;
+}
+
+/* ===== VIDEO ===== */
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.reel-card:hover .reel-video {
+  transform: scale(1.04);
+}
+
+/* ===== OVERLAY ===== */
+.reel-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, rgba(74, 55, 40, 0.85));
+  padding: 40px 16px 16px;
+  transition: all 0.3s ease;
+}
+
+.reel-card:hover .reel-overlay {
+  padding-bottom: 20px;
+}
+
+.reel-overlay-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  color: #C4A882;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.reel-overlay-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #FAF7F2;
+  font-weight: 400;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .reels-container {
+    padding: 1.5rem 1rem;
+  }
+  .reel-card {
+    min-width: 200px;
+    height: 340px;
+  }
+}

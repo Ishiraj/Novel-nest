@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400&display=swap');
+
+/* ===== PAGE ===== */
+.home {
+  background: #FAF7F2;
+  animation: fadeUp 0.5s ease both;
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HERO ===== */
+.home-hero {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  background: #FAF7F2;
+}
+
+.home-hero-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.home-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #4A3728;
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ===== CHANGE QUOTE BUTTON ===== */
+.btn {
+  background: transparent;
+  border: 1px solid #C4A882;
+  color: #7A6555;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  background: #C4A882;
+  color: white;
+}
+
+/* ===== SECTIONS ===== */
+.home-section {
+  padding: 3rem 0 2rem;
+  background: #FAF7F2;
+}
+
+.home-merch-section {
+  padding: 3rem 0 2rem;
+  background: #F5EEE6;
+}
+
+.home-section-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.home-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #4A3728;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.home-merch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #4A3728;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* ===== BUTTON ROW ===== */
+.home-btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+/* ===== VIEW ALL BUTTON ===== */
+.btn1 {
+  background: #4A3728;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn1:hover {
+  background: #2E2018;
+  transform: scale(1.03);
+}
+
+/* ===== WATCH REEL BUTTON ===== */
+.btn2 {
+  background: transparent;
+  border: 1px solid #C4A882;
+  color: #7A6555;
+  padding: 10px 28px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn2:hover {
+  background: #C4A882;
+  color: white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 1.2rem;
+  }
+  .home-btn-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn1, .btn2 {
+    width: 200px;
+    text-align: center;
+  }
+}

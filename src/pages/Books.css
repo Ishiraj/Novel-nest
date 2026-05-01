@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400&display=swap');
+
+/* ===== PAGE ===== */
+.books-page {
+  background: #FAF7F2;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  animation: fadeUp 0.5s ease both;
+  display: grid;
+  grid-template-rows: auto 2fr;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.books-header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  border-bottom: 1px solid #EDE4D8;
+  margin-bottom: 2rem;
+}
+
+.books-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  color: #9A8575;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.books-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #4A3728;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.books-count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #C4A882;
+  letter-spacing: 0.5px;
+}
+
+/* ===== GRID ===== */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 30px;
+  padding: 0 3rem;
+}
+
+/* ===== CARD ===== */
+.book-card {
+  background: white;
+  border: 1px solid #EDE4D8;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: visible;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(74, 55, 40, 0.12);
+}
+
+/* ===== IMAGE WRAP ===== */
+.book-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.book-img-wrap img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.book-card:hover .book-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* ===== CATEGORY BADGE ===== */
+.book-category-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(196, 132, 58, 0.88);
+  color: white;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  text-transform: capitalize;
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ===== INFO ===== */
+.book-info {
+  flex: 1;
+}
+
+.book-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.92rem;
+  color: #4A3728;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.book-card p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  color: #9A8575;
+}
+
+/* ===== FOOTER ===== */
+.book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #F0E8DF;
+}
+
+.book-footer span {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4A3728;
+}
+
+/* ===== ADD TO CART BUTTON ===== */
+.book-cart-btn {
+  background: #C4A882;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-family: 'Lato', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.book-cart-btn:hover {
+  background: #8B6340;
+  transform: scale(1.05);
+}
+
+.book-cart-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .books-grid {
+    padding: 0 1.5rem;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 1rem;
+  }
+  .book-img-wrap img {
+    height: 180px;
+  }
+  .books-title {
+    font-size: 1.6rem;
+  }
+}

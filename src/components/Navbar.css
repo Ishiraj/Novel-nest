@@ -1,0 +1,211 @@
+body{
+    background-color: #f9f5f170;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+ 
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 40px;
+  backdrop-filter: blur(10px);
+  background: #F2EAE0; /* glass effect */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+  border-radius: 35px 35px 35px 35px;
+}
+
+.logo span {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: black;
+  font-weight: 600;
+}
+
+/* ===== NAV LINKS ===== */
+nav ul {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+}
+
+nav ul li {
+  position: relative;
+  right: 60rem;
+  font-size: 1rem;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+
+/* Hover text color */
+nav ul li:hover {
+  color: #ffffff;
+}
+
+/* ===== UNDERLINE ANIMATION ===== */
+nav ul li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, white, white);
+  transition: width 0.35s ease;
+  border-radius: 2px;
+}
+
+nav ul li:hover::after {
+  width: 100%;
+}
+
+
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    gap: 20px;
+  }
+
+  .logo span {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  nav ul {
+    display: none; /* mobile menu hidden */
+  }
+}
+.top-bar {
+  width: 100%;
+  height: 40px;
+  background: white;
+  color: rgb(0, 0, 0);
+  overflow: hidden;   /* 👈 sabse important */
+  display: flex;
+  align-items: center;
+}
+.top-bar span {
+  padding: 0 50px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.scroll-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: scroll 35s linear infinite;
+}
+@keyframes scroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.categrey-btn{
+    background-color: transparent;
+    border: 1px solid white;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    left: 35rem;
+    font-size: 1.5rem;
+}
+
+/* Cart icon wrapper */
+.cart-icon-wrapper {
+  position: relative;
+  font-size: 1.5rem;
+  display: inline-block;
+}
+
+/* Red counter badge */
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: rgb(254, 249, 249);
+  color: black;
+  font-size: 11px;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.categrey-btn {
+  background: transparent;
+  border: 1px solid #D4C4B0;
+  color: #7A6555;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.categrey-btn:hover {
+  background: #C4A882;
+  border-color: #C4A882;
+  color: white;
+}
+.btn-1 {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c8b6a6;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  left: 50rem;
+}
+
+/* Hover */
+.btn-1:hover {
+  background-color: #b39b85;
+  transform: translateY(-2px);
+}
+
+/* Click */
+.btn-1:active {
+  transform: scale(0.95);
+}
